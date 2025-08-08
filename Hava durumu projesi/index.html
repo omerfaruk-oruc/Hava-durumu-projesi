@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+<meta property="og:title" content="Hava Durumu Uygulaması">
+<meta property="og:description" content="Şehir hava tahminlerini anlık olarak gösteren web uygulaması.">
+<meta property="og:type" content="website">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div id="content">
+
+    <nav id="nav">
+      <ul>
+        <li><a href="#" onclick="karart()">Şehir Ekle</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="https://github.com/omerfaruk-oruc/java_Havadurumuprojesi">Github</a></li>
+      </ul>
+    </nav>
+    <!-- diğer içerikler -->
+
+
+
+
+
+  </div>
+
+
+
+  <section id="havadurumu">
+    <!-- <div id="genel">
+            <div id="Fotoğraf"></div>
+    
+            <div id="gosterge">
+             
+                
+            </div>
+    
+            <div id="detaylar">
+                <div id="hissedilensıcak">
+                    
+                </div>
+                <div id="Ruzgarhızı">
+                  
+                    
+                </div>
+            </div>
+            <div id="location">
+
+            </div>
+        </div> -->
+  </section>
+  <section id="sehirler">
+    <div id="city-container" class="card-wrapper">
+
+
+    </div>
+  </section>
+
+  <div class="overlay" id="alertOverlay">
+    <div class="custom-alert">
+      <h2>DİKKAT!</h2>
+      <p>Bu web sitesi yalnızca tasarım ve tanıtım amaçlı hazırlanmıştır.
+İçerik, herhangi bir kişi, kurum veya kuruluşla bağlantılı değildir.</p>
+      <button onclick="closeAlert()">Kabul Ediyorum</button>
+    </div>
+  </div>
+
+</body>
+<script src="js/Api.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/App.js"></script>
+<script>
+  function closeAlert() {
+    document.getElementById("alertOverlay").style.display = "none";
+  }
+
+  window.onload = function () {
+    document.getElementById("alertOverlay").style.display = "flex";
+  };
+
+</script>
+
+</html>

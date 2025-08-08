@@ -1,0 +1,364 @@
+* {
+    margin: 0;
+    padding: 0;
+
+}
+
+body {
+    background-color: #E4EAF2;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+nav {
+    display: flex;
+    justify-content: end;
+}
+
+nav ul {
+    display: flex;
+    list-style-type: none;
+
+}
+
+nav ul li {
+
+    padding: 1rem;
+
+}
+
+nav ul li a {
+    text-decoration: none;
+    position: relative;
+    color: #333;
+    padding: 4px 0;
+}
+
+nav ul li a::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    /* Sağdan başla */
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: currentColor;
+    transition: width 0.3s ease;
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+    left: 0;
+    /* Bitince sola kadar uzansın */
+    right: auto;
+    /* Sağ sabiti kaldır */
+}
+
+#havadurumu {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 2rem 0;
+}
+
+#genel,
+.genel {
+    background-color: #ffffff;
+    width: 400px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 1.5rem;
+    transition: transform 0.3s ease;
+    margin-left: 1rem;
+}
+
+#genel:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.genel:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+#Fotoğraf,
+.Fotoğraf {
+    /* background-image: url("Geceacık.png"); */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    margin: 1rem auto;
+    border-radius: 20px;
+}
+
+#gosterge,
+.gosterge h4 {
+    font-size: 0.85rem;
+    color: #777;
+    margin-bottom: 0.3rem;
+    font-weight: 400;
+}
+
+#gosterge h1 {
+    font-size: 3.5rem;
+    color: #222;
+    margin: 0.4rem 0;
+    font-weight: 700;
+}
+
+#detaylar,
+.detaylar {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 1.5rem;
+    font-size: 0.95rem;
+    color: #555;
+    gap: 1rem;
+}
+
+#detaylar div {
+    text-align: center;
+}
+
+.detaylar div {
+    text-align: center;
+}
+
+#detaylar h4 {
+    margin-bottom: 0.2rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.detaylar h4 {
+    margin-bottom: 0.2rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+#location,
+.location {
+    font-size: 1.3rem;
+    color: #444;
+    margin-top: 1.8rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#location::before {
+    content: "📍";
+    font-size: 1.2rem;
+}
+
+.location::before {
+    content: "📍";
+    font-size: 1.2rem;
+}
+
+#kapatBtn {
+
+    margin-top: 10px;
+    padding: 8px 16px;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#SecBtn {
+    margin-top: 10px;
+    padding: 8px 16px;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.close-btn {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+    background-color: #FFD700;
+    color: black;
+    font-size: 18px;
+    width: 50px;
+    height: 25px;
+    cursor: pointer;
+    display: flex;
+    margin: 8px 8px 8px auto;
+  border-radius: 10px;
+    justify-content: center;
+align-items: center;
+align-content: center;
+}
+
+.genel:hover>.close-btn {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Add City */
+#overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+#overlayAddcity {
+
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+
+#Sehirselect select {
+    margin: 0.8rem;
+    padding: 0.4rem;
+}
+
+.Kisayol {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+}
+#shortcutAddBtn{
+    margin-top: 10px;
+    padding: 8px 16px;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+#popup-ekle-btn{
+    margin-top: 10px;
+    padding: 8px 16px;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+ 
+}
+#popup-iptal-btn{
+    margin-top: 10px;
+    padding: 8px 16px;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+#popup-city-select{
+    padding: 0.2rem;
+    width: 100%;
+    margin: 1rem 0 0 0;
+    border-radius: 6px;
+}
+.cityName{
+     position: relative;
+    margin-top: 10px;
+    padding:  8px 16px;
+    text-align: center;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.badge{
+   display: none;
+}
+.cityName:hover > .badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: gray;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 12px;
+    cursor: pointer;
+   display: block;
+}
+
+
+#clearStorageBtn{
+    margin-top: 10px;
+    padding: 8px 16px;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;  
+}
+
+/* WARNİNG*/
+.overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.5); /* yarı şeffaf siyah */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    /* Uyarı kutusu */
+    .custom-alert {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+      font-family: Arial, sans-serif;
+    }
+
+    .custom-alert h2 {
+      margin-top: 0;
+      color: red;
+    }
+
+    .custom-alert button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: red;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .custom-alert button:hover {
+      background: darkred;
+    }
